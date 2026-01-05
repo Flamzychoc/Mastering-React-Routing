@@ -41,7 +41,9 @@ const Navbar = () => {
               }`}
             >
               <select className="px-4 py-2.5 bg-transparent text-gray-600 focus:outline-none border-r border-gray-200 cursor-pointer hover:bg-gray-100 transition-colors">
-                <option value="">Categories</option>
+                <option value="">
+                Browse Categories
+              </option>
                 <option value={1}>Electronics</option>
                 <option value={2}>Fashion</option>
                 <option value={3}>Home & Garden</option>
@@ -117,9 +119,8 @@ const Navbar = () => {
           <div className="flex items-center">
             <select
               className="px-6 py-2.5 bg-blue-500 hover:bg-blue-600 text-white rounded-md cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-300 transition-all"
-              defaultValue={0}
             >
-              <option disabled value={0}>
+              <option value="">
                 Browse Categories
               </option>
               <option value="1">Electronics</option>
@@ -147,8 +148,8 @@ const Navbar = () => {
                 </NavLink>
               </li>
               <li>
-                <NavLink to="/promotions" className={navLinkClass}>
-                  Promotions
+                <NavLink to="/product" className={navLinkClass}>
+                  Products
                 </NavLink>
               </li>
             </ul>
@@ -160,9 +161,8 @@ const Navbar = () => {
           <div className="md:hidden border-t border-gray-100 py-4 space-y-2">
             <select
               className="w-full px-4 py-3 bg-blue-500 text-white rounded-lg cursor-pointer focus:outline-none mb-3"
-              defaultValue={0}
             >
-              <option disabled value={0}>
+              <option value="">
                 Browse Categories
               </option>
               <option value="1">Electronics</option>
@@ -206,7 +206,7 @@ const Navbar = () => {
             <ol className="flex items-center gap-2 text-gray-600">
               <li>
                 <NavLink
-                  to="/"
+                  to="/home"
                   className="hover:text-blue-600 transition-colors"
                 >
                   Home

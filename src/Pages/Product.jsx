@@ -1,149 +1,161 @@
 import React, { useState } from "react";
-import hp_computer from '../assets/hp_computer.webp'
-import play5 from '../assets/play5.jfif'
-import Xbox_controller from '../assets/Xbox_controller.jfif'
-import Camera from '../assets/Camera.jfif'
+import { MAIN_PRODUCT, RELATED_PRODUCTS } from "../assets/productData";
+import { ShoppingCart, Info, Star, ChevronRight } from "lucide-react"; // Optional: npm install lucide-react
 
- const Product = () => {
+const Product = () => {
   const [activeTab, setActiveTab] = useState("description");
 
+  const tabs = [
+    { id: "description", label: "Description", icon: <Info size={16} /> },
+    { id: "info", label: "Technical Specs", icon: <ShoppingCart size={16} /> },
+    { id: "reviews", label: "Reviews", icon: <Star size={16} /> }
+  ];
+
   return (
-    <div className="max-w-6xl mx-auto p-6 font-sans">
-      <div className="flex flex-col md:flex-row gap-8">
-        <div className="w-full md:w-1/2 p-2">
-         <img
-              src={hp_computer}
-              className="w-fit"
-            />
+    <div className="min-h-screen bg-gray-50/50 py-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 font-sans">
+        
+        {/* Breadcrumb - Better Navigation */}
+        <nav className="flex items-center gap-2 text-sm text-gray-500 mb-8 overflow-hidden whitespace-nowrap">
+          <span className="hover:text-blue-600 cursor-pointer">Shop</span>
+          <ChevronRight size={14} />
+          <span className="hover:text-blue-600 cursor-pointer">Computers</span>
+          <ChevronRight size={14} />
+          <span className="text-gray-900 font-medium truncate">{MAIN_PRODUCT.name}</span>
+        </nav>
+
+        {/* Main Product Hero Section */}
+        <div className="bg-white rounded-3xl shadow-xl shadow-gray-200/50 overflow-hidden border border-white">
+          <div className="flex flex-col lg:flex-row">
+            
+            {/* Left: Image Gallery Area */}
+            <div className="lg:w-3/5 p-8 bg-linear-to-br from-white to-gray-100 flex items-center justify-center relative">
+              <div className="absolute top-4 left-4 bg-blue-600 text-white text-xs font-bold px-3 py-1 rounded-full shadow-lg">
+                NEW RELEASE
+              </div>
+              <img 
+                src={MAIN_PRODUCT.image} 
+                alt={MAIN_PRODUCT.name} 
+                className="max-h-[500px] w-auto object-contain hover:scale-105 transition-transform duration-500 ease-out drop-shadow-2xl" 
+              />
+            </div>
+
+            {/* Right: Product Details Area */}
+            <div className="lg:w-2/5 p-8 lg:p-12 flex flex-col justify-center border-l border-gray-100">
+              <h1 className="text-3xl lg:text-4xl font-extrabold text-gray-900 leading-tight mb-4">
+                {MAIN_PRODUCT.name}
+              </h1>
+
+              {/* Price & Rating Placeholder */}
+              <div className="flex items-center gap-4 mb-6">
+                <span className="text-3xl font-black text-blue-600">$1,299.00</span>
+                <div className="flex items-center gap-1 bg-yellow-100 px-2 py-1 rounded-lg">
+                  <Star size={14} className="fill-yellow-500 text-yellow-500" />
+                  <span className="text-yellow-700 text-xs font-bold">4.8</span>
+                </div>
+              </div>
+
+              <div className="space-y-4 mb-8">
+                <p className="text-sm font-bold text-gray-400 uppercase tracking-widest">Key Specifications</p>
+                <div className="grid grid-cols-1 gap-3">
+                  {MAIN_PRODUCT.specs.slice(0, 5).map((spec, index) => (
+                    <div key={index} className="flex items-center gap-3 text-gray-700 bg-gray-50 p-3 rounded-xl border border-gray-100">
+                      <div className="h-2 w-2 bg-blue-500 rounded-full" />
+                      <span className="text-sm font-medium">{spec}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <button className="group relative w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 rounded-2xl shadow-xl shadow-blue-200 transition-all active:scale-95 flex items-center justify-center gap-3 overflow-hidden">
+                <span className="absolute inset-0 bg-white/10 group-hover:translate-x-full transition-transform duration-500 -translate-x-full skew-x-12" />
+                <ShoppingCart size={20} />
+                Add to Cart
+              </button>
+            </div>
+          </div>
         </div>
 
-        <div className="w-full md:w-1/2">
-          <h2 className="text-2xl font-bold mb-2">
-            HP Pavilion All-in-One 27-ca2000, 27”
-          </h2>
+        {/* Dynamic Tabs Section */}
+        <div className="mt-16 bg-white rounded-3xl p-8 border border-gray-100 shadow-sm">
+          <div className="flex gap-4 sm:gap-12 border-b border-gray-100 mb-8 overflow-x-auto no-scrollbar">
+            {tabs.map((tab) => (
+              <button
+                key={tab.id}
+                onClick={() => setActiveTab(tab.id)}
+                className={`flex items-center gap-2 pb-4 px-2 text-sm font-bold transition-all relative whitespace-nowrap ${
+                  activeTab === tab.id ? "text-blue-600" : "text-gray-400 hover:text-gray-600"
+                }`}
+              >
+                {tab.icon}
+                {tab.label}
+                {activeTab === tab.id && (
+                  <div className="absolute bottom-0 left-0 right-0 h-1 bg-blue-600 rounded-t-full shadow-[0_-2px_10px_rgba(37,99,235,0.4)]" />
+                )}
+              </button>
+            ))}
+          </div>
 
-          <ul className="text-gray-700 mb-4 space-y-1 text-sm">
-            <li>• Windows 11 Home</li>
-            <li>• Intel® Core™ i5-13400T (upto 4.2GHz, 10 cores)</li>
-            <li>• NVIDIA GeForce GTX 1650 (4GB)</li>
-            <li>• 16GB DDR4 RAM</li>
-            <li>• 512GB SSD</li>
-            <li>• 27" FHD 1920×1080</li>
-            <li>• NTSC Non-touch screen</li>
-          </ul>
-
-          <button className="bg-blue-600 text-white px-6 py-3 mt-4 rounded-md text-lg flex items-center gap-2">
-            🛒 Ajouter Au Panier
-          </button>
-        </div>
-      </div>
-
-      <div className="mt-10">
-
-        <div className="flex gap-8 text-gray-700 font-medium cursor-pointer">
-          <span
-            className={`pb-1 ${
-              activeTab === "description"
-                ? "border-b-2 border-blue-500 text-black"
-                : ""
-            }`}
-            onClick={() => setActiveTab("description")}
-          >
-            Description
-          </span>
-
-          <span
-            className={`pb-1 ${
-              activeTab === "info"
-                ? "border-b-2 border-blue-500 text-black"
-                : ""
-            }`}
-            onClick={() => setActiveTab("info")}
-          >
-            Informations
-          </span>
-
-          <span
-            className={`pb-1 ${
-              activeTab === "reviews"
-                ? "border-b-2 border-blue-500 text-black"
-                : ""
-            }`}
-            onClick={() => setActiveTab("reviews")}
-          >
-            Reviews
-          </span>
+          <div className="prose prose-blue max-w-none animate-fadeIn">
+            {activeTab === "description" && (
+              <p className="text-gray-600 leading-relaxed text-lg italic border-l-4 border-blue-100 pl-6">
+                "{MAIN_PRODUCT.description}"
+              </p>
+            )}
+            {activeTab === "info" && (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                 {MAIN_PRODUCT.specs.map((s, i) => (
+                   <div key={i} className="p-4 bg-gray-50 rounded-lg text-sm font-mono text-gray-600">
+                     {s}
+                   </div>
+                 ))}
+              </div>
+            )}
+            {activeTab === "reviews" && (
+              <div className="text-center py-12">
+                <Star size={48} className="mx-auto text-gray-200 mb-4" />
+                <p className="text-gray-400 font-medium">Be the first to review this powerhouse.</p>
+              </div>
+            )}
+          </div>
         </div>
 
-        <hr className="mt-2 mb-6" />
-
-        {activeTab === "description" && (
-          <p className="text-gray-600 leading-7">
-            HP Pavilion All-in-One 27-ca2000, 27"
-            Windows 11 Home
-            Intel® Core™ i3-13100T (up to 4.2 GHz with Intel® Turbo Boost Technology, 12 MB L3 cache, 4 cores, 8             threads)
-            NVIDIA® GeForce® GTX 1650 (4 GB GDDR5 dedicated)
-            8 GB DDR4-3200 MHz RAM (2 x 4 GB)
-            68.6 cm (27") diagonal, FHD (1920 x 1080), IPS, three-sided micro-edge, anti-glare, 250 nits, 72% NTSC             Non-touch screen
-            Ajouter Au Panier
-            Description
-            Informations
-            Reviews
-            The HP Pavilion All-in-One is simply all you need. A desktop designed to keep you productive for             streaming or gaming with a flicker-free[1]display and killer audio experience. The low blue light 
-            filter keeps your eyes happier for longer and the pop-up privacy camera is great for video calls[2]. Feel             good about your choice with a sustainable design[3].
-
-            filter keeps your eyes happier for longer and the pop-up privacy camera is great for video calls[2]. Feel             good about your choice with a sustainable design[3].
-            Related Products
-          </p>
-        )}
-
-        {activeTab === "info" && (
-          <p className="text-gray-600 leading-7">Technical information coming here…</p>
-        )}
-
-        {activeTab === "reviews" && (
-          <p className="text-gray-600 leading-7">⭐ No reviews yet…</p>
-        )}
-      </div>
-
-      <div className="mt-12">
-        <h3 className="text-lg font-semibold mb-4">Related Products</h3>
-
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-          <div className="text-center">
-            <img
-              src={play5}
-              className="w-full h-40 object-cover rounded"
-            />
-            <p className="mt-2 text-sm">PlayStation 5</p>
+        {/* Related Products Section */}
+        <div className="mt-20">
+          <div className="flex items-center justify-between mb-8">
+            <h3 className="text-2xl font-black text-gray-900">Complete Your Setup</h3>
+            <button className="text-blue-600 font-bold text-sm hover:underline">View All</button>
           </div>
-
-          <div className="text-center">
-            <img
-              src="https://m.media-amazon.com/images/I/81bc8mA3nKL._AC_SX450_.jpg"
-              className="w-full h-40 object-cover rounded"
-            />
-            <p className="mt-2 text-sm">HP Pavilion Laptop</p>
-          </div>
-
-          <div className="text-center">
-            <img
-              src={Xbox_controller}
-              className="w-full h-40 object-cover rounded"
-            />
-            <p className="mt-2 text-sm">Xbox Controller</p>
-          </div>
-
-          <div className="text-center">
-            <img
-              src={Camera}
-              className="w-full h-40 object-cover rounded"
-            />
-            <p className="mt-2 text-sm">Canon DSLR Camera</p>
+          
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            {RELATED_PRODUCTS.map((item) => (
+              <div key={item.id} className="group relative bg-white p-6 rounded-3xl border border-transparent hover:border-blue-100 hover:shadow-2xl hover:shadow-blue-100/50 transition-all duration-500">
+                <div className="aspect-square mb-6 overflow-hidden rounded-2xl bg-gray-50 flex items-center justify-center">
+                  <img 
+                    src={item.img} 
+                    alt={item.name} 
+                    className="w-4/5 h-4/5 object-contain group-hover:scale-110 transition-transform duration-500" 
+                  />
+                </div>
+                <div className="space-y-2 text-center">
+                  <p className="text-xs font-bold text-blue-500 uppercase tracking-tighter">Essential</p>
+                  <p className="text-sm font-extrabold text-gray-800 group-hover:text-blue-600 transition-colors line-clamp-1">
+                    {item.name}
+                  </p>
+                </div>
+                {/* Quick Add Button on Hover */}
+                <div className="mt-4 opacity-0 group-hover:opacity-100 transition-opacity translate-y-2 group-hover:translate-y-0 duration-300">
+                  <button className="w-full bg-gray-900 text-white text-xs font-bold py-2 rounded-xl">
+                    Quick View
+                  </button>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </div>
     </div>
   );
 }
+
 export default Product;
